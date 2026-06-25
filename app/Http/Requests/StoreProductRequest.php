@@ -14,7 +14,7 @@ class StoreProductRequest extends FormRequest
         return [
         'name'        =>    'required|string|min:3|max:200|unique:products,name',
          'category_id' => 'required|exists:categories,id',
-         'price'       => 'required|numeric|min:0',
+         'price'       => 'required|numeric|min:1000',
          'stock'       => 'required|integer|min:0',
          'description' => 'nullable|string|max:5000',
          'status'      => 'required|in:active,inactive,draft',
@@ -32,6 +32,9 @@ class StoreProductRequest extends FormRequest
             'price.numeric'    => 'Harga harus berupa angka.',
             'image.image'      => 'File harus berupa gambar.',
             'image.max'        => 'Ukuran gambar maksimal 2MB.',
+            'price.min'           => 'Harga minimum adalah Rp 1.000.',
+            'category_id.exists'  => 'Kategori tidak valid atau tidak aktif.',
+            'image.dimensions'    => 'Gambar harus minimal 100x100 pixel.',
         ];
     }
 
@@ -41,4 +44,6 @@ class StoreProductRequest extends FormRequest
         $this->merge(['slug' => str($this->name)->slug()]);
     }
 }
+
+
 

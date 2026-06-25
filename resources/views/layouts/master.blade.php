@@ -67,6 +67,19 @@
         .content-area {
             min-height: calc(100vh - 56px);
         }
+        /* Global tweaks for admin tables and small UI elements */
+        :root{
+            --brand: #1a3c5e;
+            --muted: #6c757d;
+        }
+        .table th, .table td { vertical-align: middle; }
+        .table tbody tr td { padding: .65rem .9rem; }
+        .badge { font-size: .75rem; padding: .35rem .5rem; }
+        .btn-sm { padding: .35rem .6rem; }
+        .action-btns .btn { padding: .33rem .45rem; border-radius: .35rem; }
+        .product-image { width:44px; height:44px; object-fit:cover; border-radius:.35rem; border:1px solid #e9ecef; }
+        .product-placeholder { width:44px; height:44px; border-radius:.35rem; background:#f1f3f5; display:flex; align-items:center; justify-content:center; border:1px solid #e9ecef; }
+        .badge-featured { background:#fff3cd; color:#856404; border:1px solid #ffeeba; font-weight:600; }
     </style>
 
 

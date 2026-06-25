@@ -135,14 +135,11 @@
                                     @if ($product->image)
                                         <img
                                             src="{{ asset('storage/' . $product->image) }}"
-                                            class="rounded-2 border"
-                                            style="width:44px; height:44px; object-fit:cover;"
+                                            class="product-image"
+                                            alt="{{ $product->name }}"
                                         >
                                     @else
-                                        <div
-                                            class="rounded-2 bg-light border d-flex align-items-center justify-content-center"
-                                            style="width:44px; height:44px;"
-                                        >
+                                        <div class="product-placeholder">
                                             <i class="bi bi-image text-muted"></i>
                                         </div>
                                     @endif
@@ -153,10 +150,7 @@
                                         </div>
 
                                         @if ($product->is_featured)
-                                            <span
-                                                class="badge bg-warning text-dark"
-                                                style="font-size:.7rem;"
-                                            >
+                                            <span class="badge badge-featured">
                                                 ⭐ Featured
                                             </span>
                                         @endif
@@ -197,37 +191,20 @@
                             </td>
 
                             <td class="py-3 text-center">
-                                <div class="d-flex justify-content-center gap-1">
+                                <div class="d-flex justify-content-center gap-1 action-btns">
 
-                                    <a
-                                        href="{{ route('products.show', $product) }}"
-                                        class="btn btn-sm btn-outline-info"
-                                        title="Detail"
-                                    >
+                                    <a href="{{ route('products.show', $product) }}" class="btn btn-sm btn-outline-info" title="Detail">
                                         <i class="bi bi-eye"></i>
                                     </a>
 
-                                    <a
-                                        href="{{ route('products.edit', $product) }}"
-                                        class="btn btn-sm btn-outline-warning"
-                                        title="Edit"
-                                    >
+                                    <a href="{{ route('products.edit', $product) }}" class="btn btn-sm btn-outline-warning" title="Edit">
                                         <i class="bi bi-pencil"></i>
                                     </a>
 
-                                    <form
-                                        action="{{ route('products.destroy', $product) }}"
-                                        method="POST"
-                                        onsubmit="return confirm('Hapus produk \'{{ addslashes($product->name) }}\'?')"
-                                    >
+                                    <form action="{{ route('products.destroy', $product) }}" method="POST" onsubmit="return confirm('Hapus produk \'{{ addslashes($product->name) }}\'?')">
                                         @csrf
                                         @method('DELETE')
-
-                                        <button
-                                            type="submit"
-                                            class="btn btn-sm btn-outline-danger"
-                                            title="Hapus"
-                                        >
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </form>

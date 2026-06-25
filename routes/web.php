@@ -5,6 +5,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CategoryProductController;
 use App\Http\Controllers\OrderController;
@@ -39,14 +40,17 @@ Route::get('/users/{id}/posts/{postId?}', function (
 
 
 // 3. ADMIN ROUTES (prefix + named)
-Route::prefix('admin')
+  Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/dashboard', [AdminController::class, 'index'])
             ->name('dashboard');
+        Route::get('/reports', [ReportController::class, 'index'])
+            ->name('reports');
         Route::get('/users', fn () => 'Admin Users')
             ->name('users');
     });
+
 
 
 // 4. RESOURCE ROUTES
